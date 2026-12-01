@@ -1847,8 +1847,9 @@
   function showDownloadDialog(filename) {
     const dialog = $("#downloadDialog");
     const filenameEl = $("#downloadFilename");
+    const fallback = `日历文件已下载：\n${filename}\n\n请打开手机的「文件 / 下载」文件夹，点这个 .ics 文件，选择「日历」导入。`;
     if (!dialog || typeof dialog.showModal !== "function") {
-      showToast("日历文件已生成，请到「文件 / 下载」中找到并导入。", 4800);
+      window.alert(fallback);
       return;
     }
     if (filenameEl) filenameEl.textContent = filename;
@@ -1856,7 +1857,7 @@
     try {
       dialog.showModal();
     } catch {
-      showToast("日历文件已生成，请到「文件 / 下载」中找到并导入。", 4800);
+      window.alert(fallback);
     }
   }
 
