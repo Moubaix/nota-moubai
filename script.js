@@ -1318,7 +1318,9 @@
       googleCal: $("#googleCal"),
       outlookCal: $("#outlookCal"),
       openNativeCal: $("#openNativeCal"),
-      exportClose: $("#exportClose")
+      exportClose: $("#exportClose"),
+      downloadDialog: $("#downloadDialog"),
+      downloadClose: $("#downloadClose")
     };
 
     const now = new Date();
@@ -1410,6 +1412,12 @@
       calendarState.exportId = null;
       renderCalendarPage(cal, calendarState);
     });
+
+    if (cal.downloadClose) {
+      cal.downloadClose.addEventListener("click", () => {
+        if (cal.downloadDialog) cal.downloadDialog.close();
+      });
+    }
 
     cal.downloadIcs.addEventListener("click", () => {
       const note = state.notes.find((item) => item.id === calendarState.exportId);
@@ -1833,7 +1841,23 @@
     const ics = buildICS(note);
     const filename = `nota-${note.start.slice(0, 10).replace(/-/g, "")}-${note.id.slice(0, 8)}.ics`;
     downloadBlob(ics, filename, "text/calendar;charset=utf-8");
-    showToast("日历文件已生成，打开文件即可导入系统日历。", 4200);
+    showDownloadDialog(filename);
+  }
+
+  function showDownloadDialog(filename) {
+    const dialog = $("#downloadDialog");
+    const filenameEl = $("#downloadFilename");
+    if (!dialog || typeof dialog.showModal !== "function") {
+      showToast("日历文件已生成，请到「文件 / 下载」中找到并导入。", 4800);
+      return;
+    }
+    if (filenameEl) filenameEl.textContent = filename;
+    if (dialog.open) dialog.close();
+    try {
+      dialog.showModal();
+    } catch {
+      showToast("日历文件已生成，请到「文件 / 下载」中找到并导入。", 4800);
+    }
   }
 
   function buildICS(note) {

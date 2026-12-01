@@ -2330,6 +2330,47 @@ html[data-theme="dark"] .theme-moon {
   margin-top: 28px;
 }
 
+/* Calendar download help */
+.download-dialog {
+  max-width: 480px;
+}
+
+.download-file {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  word-break: break-all;
+}
+
+.download-steps {
+  display: grid;
+  gap: 7px;
+  margin: 17px 0 0 17px;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.download-steps li {
+  list-style: decimal;
+  padding-left: 2px;
+}
+
+.download-note {
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.7;
+}
+
 /* =========================================================
    Alarm overlay
    ========================================================= */
