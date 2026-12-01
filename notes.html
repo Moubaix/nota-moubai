@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="浏览、筛选与整理所有记事，设置执行时间和闹铃。">
+  <meta name="theme-color" content="#f1f0eb">
+  <title>记事 · NOTA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121211'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23f1f0eb' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('nota.theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="notes" data-page-index="1">
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14.5 5.5 4 4M4 20l4.5-1 10-10-3.5-3.5-10 10L4 20Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7-11-7Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  </svg>
+  <div class="app" id="top">
+    <aside class="sidebar" aria-label="侧边栏">
+      <a class="brand" href="index.html" aria-label="NOTA 个人记事">
+        <span class="brand-mark">N<span>°</span></span>
+        <span class="brand-type">
+          <strong>NOTA</strong>
+          <small>个人记事 / NOTES</small>
+          <span class="brand-credit">某白制作</span>
+        </span>
+      </a>
+
+      <div class="side-clock" aria-label="当前时间">
+        <div class="clock-time"><span id="sideClock">--:--</span><span class="clock-sec" id="sideSec">:--</span></div>
+        <p class="clock-date" id="sideDate">—</p>
+      </div>
+
+      <nav class="page-nav" aria-label="主要页面">
+        <a class="page-link" href="index.html" data-nav-index="0">
+          <span class="page-link-main"><span class="page-link-label">首页</span><span class="page-link-en">HOME</span></span>
+          <svg class="icon"><use href="#i-arrow-right"></use></svg>
+        </a>
+        <a class="page-link is-active" href="notes.html" data-nav-index="1" aria-current="page">
+          <span class="page-link-main"><span class="page-link-label">记事</span><span class="page-link-en">NOTES</span></span>
+          <span class="page-link-count" data-total-count>00</span>
+        </a>
+        <a class="page-link" href="calendar.html" data-nav-index="2">
+          <span class="page-link-main"><span class="page-link-label">日历</span><span class="page-link-en">CALENDAR</span></span>
+          <svg class="icon"><use href="#i-arrow-right"></use></svg>
+        </a>
+      </nav>
+
+      <nav class="filter-nav" aria-label="记事筛选">
+        <button class="nav-filter is-active" type="button" data-filter="all" aria-pressed="true">
+          <span class="filter-main"><span class="filter-label">全部记事</span><span class="filter-en">ALL</span></span>
+          <span class="filter-count" data-count="all">00</span>
+        </button>
+        <button class="nav-filter" type="button" data-filter="upcoming" aria-pressed="false">
+          <span class="filter-main"><span class="filter-label">待发生</span><span class="filter-en">UPCOMING</span></span>
+          <span class="filter-count" data-count="upcoming">00</span>
+        </button>
+        <button class="nav-filter" type="button" data-filter="overdue" aria-pressed="false">
+          <span class="filter-main"><span class="filter-label">已过期</span><span class="filter-en">OVERDUE</span></span>
+          <span class="filter-count" data-count="overdue">00</span>
+        </button>
+        <button class="nav-filter" type="button" data-filter="completed" aria-pressed="false">
+          <span class="filter-main"><span class="filter-label">已完成</span><span class="filter-en">DONE</span></span>
+          <span class="filter-count" data-count="completed">00</span>
+        </button>
+      </nav>
+
+      <section class="mini-calendar" aria-label="月历">
+        <div class="cal-head">
+          <p><span id="calMonth">NOV</span><span class="cal-year" id="calYear">2026</span></p>
+          <div class="cal-nav">
+            <button type="button" id="calPrev" aria-label="上个月"><svg class="icon"><use href="#i-chevron-left"></use></svg></button>
+            <button type="button" id="calNext" aria-label="下个月"><svg class="icon"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+        <div class="cal-weekdays" aria-hidden="true">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span><i class="cal-dot"></i>有记事</span>
+          <button type="button" id="calTodayBtn">回到今天</button>
+        </div>
+      </section>
+
+      <div class="side-foot">
+        <button class="side-action" type="button" data-notify aria-label="开启系统通知">
+          <span class="side-action-icon"><svg class="icon"><use href="#i-bell"></use></svg></span>
+          <span data-notify-label>开启系统通知</span>
+          <span class="notify-indicator" aria-hidden="true"></span>
+        </button>
+        <p class="side-hint">闹铃在页面打开时响起；导入日历后，由系统在后台提醒。</p>
+        <p class="side-meta">LOCAL STORAGE · 数据仅保存在本机</p>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <a class="mobile-brand" href="index.html" aria-label="NOTA 个人记事">
+            <span class="mobile-brand-mark">N°</span>
+            <span>NOTA</span>
+            <span class="mobile-maker">某白制作</span>
+          </a>
+          <p class="crumb">
+            <span class="crumb-dot" aria-hidden="true"></span>
+            <span>记事</span>
+            <span class="crumb-slash">/</span>
+            <span class="crumb-en">NOTES</span>
+          </p>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="search-field" id="searchField">
+            <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input type="search" id="searchInput" placeholder="搜索记事…" autocomplete="off" aria-label="搜索记事">
+            <button class="search-clear" type="button" id="searchClear" aria-label="清除搜索" hidden>
+              <svg class="icon"><use href="#i-close"></use></svg>
+            </button>
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+          <button class="icon-btn search-toggle" type="button" id="searchToggle" aria-label="搜索记事" aria-controls="searchField" aria-expanded="false">
+            <svg class="icon"><use href="#i-search"></use></svg>
+          </button>
+          <button class="icon-btn notify-btn" type="button" data-notify aria-label="开启系统通知" title="系统通知">
+            <svg class="icon"><use href="#i-bell"></use></svg>
+            <span class="notify-indicator" aria-hidden="true"></span>
+          </button>
+          <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换明暗">
+            <svg class="icon theme-moon"><use href="#i-moon"></use></svg>
+            <svg class="icon theme-sun"><use href="#i-sun"></use></svg>
+          </button>
+          <a class="btn btn-primary new-btn" href="editor.html" aria-label="新建记事">
+            <svg class="icon"><use href="#i-plus"></use></svg>
+            <span class="btn-label">新建记事</span>
+            <kbd class="btn-kbd" aria-hidden="true">N</kbd>
+          </a>
+        </div>
+      </header>
+      <nav class="mobile-filterbar" aria-label="记事筛选">
+        <button class="mobile-filter is-active" type="button" data-filter="all" aria-pressed="true">全部 <span data-count="all">00</span></button>
+        <button class="mobile-filter" type="button" data-filter="upcoming" aria-pressed="false">待发生 <span data-count="upcoming">00</span></button>
+        <button class="mobile-filter" type="button" data-filter="overdue" aria-pressed="false">已过期 <span data-count="overdue">00</span></button>
+        <button class="mobile-filter" type="button" data-filter="completed" aria-pressed="false">已完成 <span data-count="completed">00</span></button>
+      </nav>
+    <main class="main notes-main">
+      <section class="page-intro notes-intro" aria-labelledby="notesTitle">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>NOTEBOOK / 记事处</p>
+        <div class="page-intro-head">
+          <div class="page-intro-copy">
+            <h1 id="notesTitle">记事 <span>NOTES</span></h1>
+            <p class="page-lede">所有念头与约定，按执行时间安静排列。点击标题编辑，完成的事情会沉到时间线末尾。</p>
+          </div>
+          <div class="intro-stats" aria-label="记事统计">
+            <span><strong data-intro-upcoming>00</strong>待发生</span>
+            <span><strong data-intro-overdue>00</strong>已过期</span>
+            <span><strong data-intro-completed>00</strong>已完成</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="timeline" id="timeline" aria-labelledby="timelineTitle">
+        <div class="section-head">
+          <div class="section-title">
+            <span class="section-index">01</span>
+            <h2 id="timelineTitle">时间线 <em>/ TIMELINE</em></h2>
+          </div>
+          <div class="section-tools">
+            <button class="date-chip" type="button" id="dateChip" hidden>
+              <span id="dateChipLabel">—</span>
+              <svg class="icon"><use href="#i-close"></use></svg>
+            </button>
+            <span class="result-count" id="resultCount" aria-live="polite">0 条记事</span>
+          </div>
+        </div>
+        <p class="section-sub">按执行时间排列 · 点击标题编辑</p>
+
+        <div class="note-list" id="noteList"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-index" id="emptyIndex" aria-hidden="true">00</span>
+          <div class="empty-copy">
+            <h3 id="emptyTitle">还没有记事。</h3>
+            <p id="emptyText">写下一件想做的事，给它一个确定的时间。</p>
+            <div class="empty-actions">
+              <a class="btn btn-primary" href="editor.html">新建记事</a>
+              <button class="text-link" type="button" id="loadDemoBtn">载入示例</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+      <footer class="site-footer">
+        <span>NOTA © <span id="footYear">2026</span></span>
+        <span class="swipe-hint">← 左右滑动切换页面 →</span>
+        <span class="footer-note">HTML / CSS / JS — NO FRAMEWORK</span>
+        <button class="back-top" type="button" id="backTop">回到顶部 <span aria-hidden="true">↑</span></button>
+      </footer>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="页面导航">
+    <a class="bottom-link" href="index.html" data-nav-index="0">
+      <svg class="icon"><use href="#i-home"></use></svg><span>首页</span>
+    </a>
+    <a class="bottom-link is-active" href="notes.html" data-nav-index="1" aria-current="page">
+      <svg class="icon"><use href="#i-file"></use></svg><span>记事</span>
+    </a>
+    <a class="bottom-link bottom-new" href="editor.html" aria-label="新建记事">
+      <span class="bottom-new-box"><svg class="icon"><use href="#i-plus"></use></svg></span><span>新建</span>
+    </a>
+    <a class="bottom-link" href="calendar.html" data-nav-index="2">
+      <svg class="icon"><use href="#i-calendar"></use></svg><span>日历</span>
+    </a>
+  </nav>
+
+  <dialog class="dialog confirm-dialog" id="confirmDialog" aria-labelledby="confirmTitle">
+    <p class="dialog-kicker">CONFIRM / 确认</p>
+    <h2 id="confirmTitle">删除这条记事？</h2>
+    <p class="confirm-text" id="confirmText">此操作无法撤销。</p>
+    <div class="confirm-actions">
+      <button class="btn" type="button" id="confirmCancel">取消</button>
+      <button class="btn btn-primary" type="button" id="confirmOk">删除</button>
+    </div>
+  </dialog>
+
+  <dialog class="alarm-overlay" id="alarmOverlay" aria-labelledby="alarmTitle">
+    <div class="alarm-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="alarm-content">
+      <p class="alarm-kicker"><span class="alarm-dot" aria-hidden="true"></span>ALARM / 闹铃</p>
+      <p class="alarm-time" id="alarmTime">--:--</p>
+      <h2 id="alarmTitle">—</h2>
+      <p class="alarm-date" id="alarmDate">—</p>
+      <div class="alarm-actions">
+        <button class="btn" type="button" id="snoozeBtn">稍后 5 分钟</button>
+        <button class="btn btn-primary" type="button" id="alarmDoneBtn">完成并关闭</button>
+      </div>
+      <button class="alarm-dismiss" type="button" id="alarmDismiss">仅关闭提醒</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-mark" aria-hidden="true"></span>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
